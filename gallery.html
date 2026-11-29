@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Map Gallery — Nettey Madhinga</title>
+  <meta name="description" content="Cartographic gallery of standalone GIS maps and spatial layouts by Nettey Madhinga." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=9" />
+  <style>
+    .gallery-hero { padding: 112px 0 40px; border-bottom: 1px solid var(--border); }
+    .back-link { display: inline-block; margin-bottom: 16px; color: var(--accent); text-decoration: none; font-size: 0.85rem; font-weight: 600; }
+    .back-link:hover { text-decoration: underline; }
+    .eyebrow { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.06em; color: var(--accent); }
+    .gallery-hero h1 { font-size: clamp(1.85rem, 3.6vw, 2.65rem); color: var(--ink); margin: 10px 0 12px; }
+    .gallery-lead { color: var(--muted); max-width: 680px; margin: 0; font-size: 0.94rem; }
+
+    .png-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-top: 32px; }
+    .png-card { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 12px; box-shadow: var(--shadow-sm); cursor: zoom-in; transition: transform 0.18s ease, border-color 0.18s ease; }
+    .png-card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .png-card img { width: 100%; height: auto; display: block; border-radius: 8px; }
+    .png-card figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 4px 2px; font-size: 0.78rem; color: var(--muted); }
+    .png-card figcaption b { color: var(--ink); font-weight: 600; }
+
+    /* Full-Screen PNG Lightbox */
+    .png-lightbox { position: fixed; inset: 0; background: rgba(10, 16, 24, 0.92); display: none; align-items: center; justify-content: center; padding: 24px; z-index: 9999; cursor: zoom-out; }
+    .png-lightbox.open { display: flex; }
+    .png-lightbox img { max-width: 95vw; max-height: 90vh; border-radius: 8px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
+    .png-lightbox-close { position: fixed; top: 18px; right: 22px; background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; cursor: pointer; }
+
+    @media (max-width: 820px) { .png-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand-mark">NM</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html#about">About</a>
+        <a href="index.html#skills">Skills</a>
+        <a href="index.html#experience">Experience</a>
+        <a href="index.html#projects">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <button id="themeToggle" class="icon-btn" aria-label="Toggle dark mode"><span class="theme-label">Dark</span></button>
+        <button id="menuToggle" class="icon-btn mobile-only" aria-label="Open menu">Menu</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="gallery-hero">
+      <div class="container">
+        <a href="index.html#projects" class="back-link mono">← Back to Case Studies</a>
+        <div class="eyebrow mono">CARTOGRAPHIC PORTFOLIO ARCHIVE</div>
+        <h1>Map Gallery</h1>
+        <p class="gallery-lead">Standalone GIS layouts and thematic cartography. Click any map to inspect at full resolution.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top: 16px;">
+      <div class="container">
+        <div class="png-grid">
+
+          <!-- MAP 1: Update src filename in assets/maps/ if needed -->
+          <figure class="png-card" data-full-img>
+            <img src="assets/maps/zimbabwe-rivers.png" alt="Zimbabwe Hydrological & River Network Map" />
+            <figcaption class="mono">
+              <b>Zimbabwe Drainage & River Network</b>
+              <span>Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <!-- MAP 2: Update src filename in assets/maps/ if needed -->
+          <figure class="png-card" data-full-img>
+            <img src="assets/maps/cabo-verde.png" alt="Cabo Verde Archipelago Cartographic Map" />
+            <figcaption class="mono">
+              <b>Cabo Verde Archipelago</b>
+              <span>Click to enlarge</span>
+            </figcaption>
+          </figure>
+
+          <!-- TO UPLOAD A NEW MAP LATER: Copy any <figure class="png-card"> block above,
+               drop your PNG into assets/maps/, and update src="assets/maps/your-file.png" -->
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FULL-SCREEN IMAGE VIEWER -->
+  <div class="png-lightbox" id="pngLightbox" role="dialog" aria-modal="true">
+    <button type="button" class="png-lightbox-close mono" id="closeLightbox">Close ✕</button>
+    <img src="" alt="Full resolution map preview" id="lightboxImg" />
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom mono" style="border-top: none; padding-top: 0;">
+        <span>© <span id="year"></span> Nettey Madhinga.</span>
+        <a href="index.html#projects" style="color: inherit;">← Return to Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+  <script>
+    const lightbox = document.getElementById('pngLightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    document.querySelectorAll('[data-full-img]').forEach(card => {
+      card.addEventListener('click', () => {
+        const img = card.querySelector('img');
+        lightboxImg.src = img.src;
+        lightboxImg.alt = img.alt;
+        lightbox.classList.add('open');
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') lightbox.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
